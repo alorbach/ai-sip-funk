@@ -4,6 +4,7 @@ Vorlage für das Partner Center: Store-Listing (Deutsch und Englisch), Begründu
 
 ## Allgemeine Angaben (Eigenschaften)
 
+- Produktname (Deutsch und Englisch): KI SIPFunk. Muss im Partner Center reserviert sein, bevor das Paket hochgeladen wird; der Anzeigename im Paket steht in `package.json` (`build.appx.displayName`). Nach dem Hochladen im Eintrag jeder Sprache als Produktnamen auswählen.
 - Kategorie: Produktivität (Productivity)
 - Datenschutz-URL: https://github.com/alorbach/ai-sip-funk/blob/main/doc/privacy.md
 - Website: https://github.com/alorbach/ai-sip-funk

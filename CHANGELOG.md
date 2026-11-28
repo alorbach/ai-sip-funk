@@ -6,6 +6,7 @@ Notable changes per version. Versions follow `package.json`.
 
 ## Unreleased
 
+- **New name in the Microsoft Store:** the Store edition is called "KI SIPFunk" there and in the Start menu. The program, the data folder and the GitHub edition are still called SIPFunk.
 - **Backup and contact export.** "Settings › Backup" writes settings, contacts, answering machine profiles and spam list to one file and restores them; passwords and keys on request, then encrypted with a password. On the "Contacts" page, "Export" saves all contacts as vCard or CSV.
 
 ## 1.0.7 – 27 November 2026

@@ -6,6 +6,7 @@ Wesentliche Änderungen je Version. Die Versionen folgen der `package.json`.
 
 ## Unveröffentlicht
 
+- **Neuer Name im Microsoft Store:** Die Store-Fassung heißt dort und im Startmenü „KI SIPFunk“. Programm, Datenordner und GitHub-Fassung heißen weiter SIPFunk.
 - **Sicherung und Kontakt-Export.** „Einstellungen › Sicherung“ schreibt Einstellungen, Kontakte, Anrufbeantworter-Profile und Spam-Liste in eine Datei und stellt sie wieder her; Kennwörter und Schlüssel auf Wunsch, dann mit Passwort verschlüsselt. Auf der Seite „Kontakte“ exportiert „Exportieren“ alle Kontakte als vCard oder CSV.
 
 ## 1.0.7 – 27.11.2026
