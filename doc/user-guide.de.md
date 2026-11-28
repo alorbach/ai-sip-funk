@@ -618,7 +618,7 @@ Beim Start aus dem Repository stehen die Dateien im Projektordner in der `.gitig
 - **Ohne Kennwörter** (Standard): Die Datei ist lesbarer Text ohne SIP-, Fax- und FRITZ!Box-Kennwort, ohne Schlüssel der KI-Verbindungen und ohne Mail-Zugang. Nach dem Wiederherstellen auf einem neuen Rechner gibst du diese im Einrichtungsassistenten und in den Einstellungen neu ein.
 - **Mit Kennwörtern** („Kennwörter und Schlüssel einschließen“): Die Datei enthält auch die Zugangsdaten und die Anmeldung des Mail-Postfachs und ist mit einem Passwort verschlüsselt (scrypt und AES-256-GCM). Ohne das Passwort lässt sie sich nicht öffnen; SIPFunk kann es nicht wiederherstellen.
 
-Speicherst du die Datei in deinem OneDrive-Ordner, liegt sie auch in der Cloud deines Microsoft-Kontos. Eine automatische Sicherung über das Microsoft-Konto gibt es für Store-Apps unter Windows 11 nicht mehr.
+Speicherst du die Datei in deinem OneDrive-Ordner, liegt sie auch in der Cloud deines Microsoft-Kontos. Windows 11 gleicht App-Daten (Roaming) nicht mehr selbst zwischen Geräten ab; für den Umzug ist deshalb diese Datei gedacht.
 
 **Wiederherstellen:** „Sicherung wählen …“, bei einer verschlüsselten Datei das Passwort eingeben. Einstellungen und Profile werden durch die der Sicherung ersetzt; Kontakte werden wie beim Import zusammengeführt: Ein Kontakt mit bekannter Nummer bekommt nur fehlende Nummern, alle anderen werden mit ihren Einstellungen neu angelegt. Enthält die Sicherung keine Kennwörter, bleiben die gespeicherten; wechselt sie aber die Adresse der Telefonanlage oder des Mailservers, entfällt das bisherige Kennwort dafür, damit es nicht an einen anderen Server geht. Zugangsdaten zur Telefonanlage und KI gelten nach einem Neustart, den SIPFunk danach anbietet.
 

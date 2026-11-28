@@ -620,7 +620,7 @@ When you start from the repository, the files in the project folder are listed i
 - **Without passwords** (default): The file is readable text without SIP, fax and FRITZ!Box passwords, without the keys of the AI connections and without mail access. After restoring on a new computer, you enter them again in the setup assistant and the settings.
 - **With passwords** ("Include passwords and keys"): The file also contains the credentials and the mail sign-in and is encrypted with a password (scrypt and AES-256-GCM). Without the password it cannot be opened; SIPFunk cannot recover it.
 
-If you save the file in your OneDrive folder, it is also stored in the cloud of your Microsoft account. Windows 11 no longer offers an automatic backup through the Microsoft account for Store apps.
+If you save the file in your OneDrive folder, it is also stored in the cloud of your Microsoft account. Windows 11 no longer syncs app data (roaming) between devices by itself, so use this file to move to another computer.
 
 **Restore:** "Choose backup …", for an encrypted file enter the password. Settings and profiles are replaced by those in the backup; contacts are merged as with the import: a contact with a known number only gets missing numbers, all others are created with their settings. If the backup contains no passwords, the stored ones are kept; if it changes the address of the phone system or the mail server, the previous password for it is dropped so that it is not sent to another server. Credentials for the phone system and AI take effect after a restart, which SIPFunk offers afterwards.
 
