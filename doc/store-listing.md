@@ -40,9 +40,11 @@ is public under the AGPL-3.0: https://github.com/alorbach/ai-sip-funk
 ### Beschreibung
 
 ```text
+KI SIPFunk ist ein KI-Telefonassistent für Windows: Er ruft für dich an, nimmt Anrufe an und fasst sie zusammen.
+
 Benötigt: eine eigene Telefonanlage mit SIP (entwickelt für die AVM FRITZ!Box) und einen eigenen API-Schlüssel von OpenAI oder Google Gemini. Die Gespräche führt eine generative Sprach-KI dieser Anbieter; dafür fallen dort Kosten nach deren Preisen an.
 
-SIPFunk ist ein lokaler KI-Telefonassistent für Windows. Das Programm meldet sich wie ein IP-Telefon an deiner FRITZ!Box an und verbindet das Telefonaudio mit einem Live-Sprachmodell von OpenAI oder Google. Die KI ruft für dich an und erledigt einen Auftrag, nimmt als Anrufbeantworter Anrufe an und benachrichtigt dich danach.
+SIPFunk läuft lokal. Das Programm meldet sich wie ein IP-Telefon an deiner FRITZ!Box an und verbindet das Telefonaudio mit einem Live-Sprachmodell von OpenAI oder Google. Die KI ruft für dich an und erledigt einen Auftrag, nimmt als Anrufbeantworter Anrufe an und benachrichtigt dich danach.
 
 Alles läuft auf deinem Rechner. Der Herausgeber betreibt keinen Server und erhält keine Daten. Gesprächsaudio geht live an den von dir gewählten KI-Anbieter und wird nicht gespeichert; Protokolle bleiben als Text auf deinem Rechner und werden nach einer einstellbaren Frist gelöscht.
 
@@ -59,6 +61,12 @@ Was SIPFunk kann:
 • Schnittstelle (MCP) für KI-Agenten wie Claude oder Codex, standardmäßig aus
 
 SIPFunk ist Open Source (GNU AGPL-3.0) und ein privates Projekt ohne Support-Zusage.
+```
+
+### Kurzbeschreibung
+
+```text
+KI-Telefonassistent für Windows: ruft für dich an, nimmt als Anrufbeantworter Anrufe an, wehrt Spam ab und sendet Faxe. Benötigt eine Telefonanlage mit SIP (z. B. FRITZ!Box) und einen eigenen API-Schlüssel von OpenAI oder Google.
 ```
 
 ### Funktionen (je eine Zeile)
@@ -88,10 +96,12 @@ Fax
 OpenAI
 ```
 
-### Neuigkeiten (Version 1.0.7)
+### Neuigkeiten (Version 1.0.8)
 
 ```text
-Erste Fassung im Microsoft Store.
+• Neuer Name im Store: KI SIPFunk
+• Sicherung: Einstellungen, Kontakte, Profile und Spam-Liste in einer Datei sichern und wiederherstellen, auf Wunsch mit Kennwörtern und dann verschlüsselt
+• Kontakte als vCard oder CSV exportieren
 ```
 
 ---
@@ -101,9 +111,11 @@ Erste Fassung im Microsoft Store.
 ### Description
 
 ```text
+KI SIPFunk is an AI phone assistant for Windows: it makes calls for you, answers calls and summarises them. "KI" is German for AI.
+
 Requires: your own phone system with SIP (developed for the AVM FRITZ!Box) and your own API key from OpenAI or Google Gemini. Calls are handled by a generative voice AI from these providers, which charge for it at their own prices.
 
-SIPFunk is a local AI phone assistant for Windows. It registers with your FRITZ!Box like an IP phone and connects the call audio to a live voice model from OpenAI or Google. The AI calls on your behalf and completes a task, answers calls as an answering machine and notifies you afterwards.
+SIPFunk runs locally. It registers with your FRITZ!Box like an IP phone and connects the call audio to a live voice model from OpenAI or Google. The AI calls on your behalf and completes a task, answers calls as an answering machine and notifies you afterwards.
 
 Everything runs on your computer. The publisher runs no server and receives no data. Call audio goes live to the AI provider you choose and is not stored; logs stay on your computer as text and are deleted after a period you set.
 
@@ -120,6 +132,12 @@ What SIPFunk does:
 • Interface (MCP) for AI agents such as Claude or Codex, off by default
 
 SIPFunk is open source (GNU AGPL-3.0) and a private project without a support commitment.
+```
+
+### Short description
+
+```text
+AI phone assistant for Windows: makes calls for you, answers calls as an answering machine, fends off spam and sends faxes. Requires a phone system with SIP (e.g. FRITZ!Box) and your own API key from OpenAI or Google.
 ```
 
 ### Product features (one per line)
@@ -149,10 +167,12 @@ fax
 OpenAI
 ```
 
-### What's new (version 1.0.7)
+### What's new (version 1.0.8)
 
 ```text
-First release in the Microsoft Store.
+• New name in the Store: KI SIPFunk
+• Backup: save settings, contacts, profiles and spam list to one file and restore them, optionally with passwords and then encrypted
+• Export contacts as vCard or CSV
 ```
 
 ---
