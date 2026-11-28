@@ -1,0 +1,27 @@
+CHANGELOG.de.md
+  s_5b8db699bd2409::t_02bd92ad314e40 9-10
+CHANGELOG.md
+  s_5b8db699bd2409::t_3e00c61687c6bc 9-10
+doc/store-listing.md
+  s_5b8db699bd2409::t_1b6618a66c2aea 43-44,47,66-71,99,102-104,114-115,118,137-142,170,173-175
+package-lock.json
+  s_5b8db699bd2409::t_a79263d57626a5 3,9
+package.json
+  s_5b8db699bd2409::t_b3c3a6c3a53ff0 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ca1bb2d69bb88060315a4e98ff0d67f11f2ea9b9",
+  "prompts": {},
+  "sessions": {
+    "s_5b8db699bd2409": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "876a3af3-f4de-4456-a162-06ba8b47af01",
+        "model": "unknown"
+      },
+      "human_author": "Andre Lorbach <alorbach@users.noreply.github.com>"
+    }
+  }
+}
