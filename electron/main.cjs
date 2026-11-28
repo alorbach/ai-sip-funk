@@ -177,6 +177,17 @@ function limitPermissions() {
   session.defaultSession.setPermissionCheckHandler((wc, permission, origin, details) => ok(wc, permission, { ...details, securityOrigin: origin }));
 }
 
+/** Speichern-Dialog für Kontakt-Export und Sicherung: Ohne eigenen Titel zeigt Windows die blob:-Adresse der Seite. */
+function nameDownloads() {
+  const kinds = { '.vcf': ['Kontakte exportieren', 'vCard'], '.csv': ['Kontakte exportieren', 'CSV'], '.sipfunk': ['Sicherung speichern', 'SIPFunk'] };
+  session.defaultSession.on('will-download', (ev, item) => {
+    const name = item.getFilename();
+    const ext = path.extname(name).toLowerCase();
+    const kind = kinds[ext];
+    if (kind) item.setSaveDialogOptions({ title: T(kind[0]), defaultPath: path.join(app.getPath('downloads'), name), filters: [{ name: kind[1], extensions: [ext.slice(1)] }] });
+  });
+}
+
 // Sprache des Tray-Menüs: wie in der Web-UI eingestellt (settings.json, uiLang), sonst nach dem System.
 // Deutsch ist die Quelle; fehlt eine Übersetzung, bleibt der deutsche Text stehen.
 const EN = {
@@ -185,6 +196,8 @@ const EN = {
   'Telefonanlage verbunden': 'Phone system connected', 'Telefonanlage nicht verbunden': 'Phone system not connected',
   'SIPFunk öffnen': 'Open SIPFunk', 'Im Browser öffnen': 'Open in browser', 'Anrufbeantworter': 'Answering machine', 'Anrufbeantworter an': 'Answering machine on',
   'Einstellungen (.env) bearbeiten': 'Edit settings (.env)', 'Datenordner öffnen': 'Open data folder', 'Beim Anmelden starten': 'Start at login',
+  'Kontakte exportieren': 'Export contacts',
+  'Sicherung speichern': 'Save backup',
   'Autostart in Windows einstellen …': 'Set up autostart in Windows …',
   'Server neu starten': 'Restart server', 'Beenden': 'Quit', 'Fehler': 'Error',
   'dist/main.js fehlt – erst „npm run build“': 'dist/main.js is missing – run "npm run build" first',
@@ -476,6 +489,7 @@ app.whenReady().then(() => {
   app.setAppUserModelId(pkg.build?.appId || 'org.sipfunk.app');
   firstRunAutostart();
   limitPermissions();
+  nameDownloads();
   tray = new Tray(icon());
   tray.on('double-click', openUi);
   tray.on('click', () => tray.popUpContextMenu());
