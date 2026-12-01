@@ -956,10 +956,14 @@ The printer only works while SIPFunk is running. If SIPFunk is not running, the 
 
 ### 14.4 Sending a fax
 
-1. In the program (Word, PDF viewer, browser …) choose "Print" and the printer **"SIPFunk Fax"**. Paper size A4; colour becomes black and white.
+1. In the program (Word, PDF viewer, browser …) choose "Print" and the printer **"SIPFunk Fax"**. Paper size as in the document (the default is A4); colour becomes black and white. "Print" does not send the fax yet.
 2. The fax window opens at the bottom right with a thumbnail of the first page, the document name and the page count. A click on the thumbnail or on **"Preview"** shows the whole document as a PDF, the way it will be faxed.
 3. In the field **"An (Faxnummer oder Kontakt)"** (to: fax number or contact), search for the recipient (14.5) or enter the number directly. Same notation as for dialling: `030 1234567` or `+49 30 1234567`.
 4. **"Faxen"** (send fax), or Enter.
+
+**Printing A5 and other sizes:** Set the document up in the desired size in the program ("Page setup" or similar). If the print dialog shows no paper size, find it in the classic Windows dialog under "More settings" › "Paper/Quality" › "Advanced" › "Paper Size". If you almost always fax A5, set it permanently in the Windows settings for the printer "SIPFunk Fax" under "Printing preferences" › "Advanced".
+
+**No preview in the print dialog?** Only the printing program itself can show it, and some cannot ("This app doesn't support print preview"). The preview in the fax window (step 2) is always available.
 
 ![Fax window while sending: steps, progress bar, page 2 of 3, transmission rate, remote station and elapsed time](images/fax-progress.en.png)
 
