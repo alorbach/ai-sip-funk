@@ -943,7 +943,9 @@ Ohne Web-UI geht es mit dem Skript. Es liegt bei der installierten App im Progra
 powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\Programs\SIPFunk\resources\fax\fax-printer.ps1"
 ```
 
-Hast du bei der Installation einen anderen Ordner gewählt, ersetze `$env:LOCALAPPDATA\Programs\SIPFunk` durch diesen. Windows fragt einmal nach Administratorrechten. Das Skript legt einen Drucker „SIPFunk Fax“ an, der den in Windows enthaltenen Treiber „Microsoft PS Class Driver“ nutzt und auf `127.0.0.1:9101` druckt, also an SIPFunk auf demselben Rechner. Nichts verlässt dabei den Rechner.
+Hast du bei der Installation einen anderen Ordner gewählt, ersetze `$env:LOCALAPPDATA\Programs\SIPFunk` durch diesen. Windows fragt einmal nach Administratorrechten. Das Skript legt einen Drucker „SIPFunk Fax“ an, der den in Windows enthaltenen Treiber „MS Publisher Imagesetter“ nutzt und auf `127.0.0.1:9101` druckt, also an SIPFunk auf demselben Rechner. Nichts verlässt dabei den Rechner.
+
+Der Treiber kennt A3, A4, A5, Letter, Legal und freie Größen; jede Seite wird auf die A4-Faxseite eingepasst. Wer den Drucker mit Version 1.0.8 oder älter eingerichtet hat, klickt einmal „Drucker entfernen“ und „Drucker einrichten“: Der frühere Treiber kannte nur Letter und A4 und schnitt A5 ab.
 
 - Anderen Port verwenden (passend zu `FAX_PRINT_PORT`): `… fax-printer.ps1 -Port 9102`
 - Drucker wieder entfernen: `… fax-printer.ps1 -Remove`
@@ -1073,7 +1075,7 @@ Die Antwort enthält den Auftrag mit seiner `id`; `GET /api/fax` liefert den Zus
 - Nur Senden, kein Empfang. Nur Ziele im Inland.
 - Fax über eine Sprachverbindung ist empfindlich: Netzwerkaussetzer oder ein stark ausgelasteter Rechner können eine Übertragung abbrechen. Ein Rechner am LAN-Kabel ist zuverlässiger als WLAN. Mit ECM werden gestörte Stellen meist neu gesendet; bricht es trotzdem ab, 9.600 bit/s versuchen.
 - Seiten werden auf A4 eingepasst. Sehr feine Schrift und Graustufen leiden wie bei jedem Fax.
-- Der Drucker „SIPFunk Fax“ braucht den Treiber „Microsoft PS Class Driver“ (PostScript). Mit einem anderen Treiber meldet das Log „kein PostScript“.
+- Der Drucker „SIPFunk Fax“ braucht den Treiber „MS Publisher Imagesetter“ (PostScript). Mit einem anderen Treiber meldet das Log „kein PostScript“.
 - Der Fortschritt innerhalb einer Seite ist geschätzt; genau bekannt ist nur, wann eine Seite bestätigt ist.
 
 ---

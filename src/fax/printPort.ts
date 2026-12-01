@@ -1,4 +1,4 @@
-// Druckerport für den Windows-Drucker „SIPFunk Fax“: nimmt RAW-Druckaufträge (PostScript vom „Microsoft PS Class Driver“)
+// Druckerport für den Windows-Drucker „SIPFunk Fax“: nimmt RAW-Druckaufträge (PostScript vom „MS Publisher Imagesetter“)
 // an, nur auf 127.0.0.1, und wandelt sie in ein PDF um. Die Zielnummer fragt danach das Fax-Fenster ab.
 import { createServer, type Server } from 'node:net';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -17,7 +17,7 @@ export interface PrintedDocument {
 }
 
 /**
- * PJL-Umschlag weg, nur das PostScript behalten. Der Klassentreiber setzt „ESC%-12345X@PJL …“ davor und dahinter;
+ * PJL-Umschlag weg, nur das PostScript behalten. Der Klassentreiber (bis 1.0.8) setzt „ESC%-12345X@PJL …“ davor und dahinter;
  * kommt gar kein PostScript, ist der falsche Treiber eingestellt.
  */
 export function cleanPostScript(data: Buffer): Buffer {
@@ -27,7 +27,7 @@ export function cleanPostScript(data: Buffer): Buffer {
   while (lead < data.length && lead < 64 && (data[lead] === 0x04 || /\s/.test(String.fromCharCode(data[lead])))) lead++;
   const head = data.subarray(lead, lead + 9).toString('latin1');
   const start = head.startsWith('%!PS') ? lead : head === '\x1b%-12345X' ? data.indexOf('%!PS', lead) : -1;
-  if (start < 0) throw new Error('Der Druckauftrag ist kein PostScript – Drucker „SIPFunk Fax“ braucht den Treiber „Microsoft PS Class Driver“');
+  if (start < 0) throw new Error('Der Druckauftrag ist kein PostScript – Drucker „SIPFunk Fax“ braucht den Treiber „MS Publisher Imagesetter“');
   let end = data.indexOf('\x1b%-12345X', start);
   if (end < 0) end = data.length;
   return data.subarray(start, end);

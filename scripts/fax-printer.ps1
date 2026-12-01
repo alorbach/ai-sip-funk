@@ -1,5 +1,6 @@
 # Legt den Drucker 'SIPFunk Fax' an (oder entfernt ihn mit -Remove).
-# Der Drucker nutzt den in Windows enthaltenen 'Microsoft PS Class Driver' und druckt RAW auf 127.0.0.1:<Port>,
+# Der Drucker nutzt den in Windows enthaltenen PostScript-Treiber 'MS Publisher Imagesetter' (A3, A4, A5, Letter, Legal, freie Größen;
+# der 'Microsoft PS Class Driver' kennt nur Letter und A4 und schneidet A5 ab) und druckt RAW auf 127.0.0.1:<Port>,
 # wo SIPFunk lauscht (FAX_PRINT_PORT, Standard 9101). SIPFunk wandelt den Auftrag in ein PDF und fragt nach der Faxnummer.
 #
 #   powershell -ExecutionPolicy Bypass -File scripts\fax-printer.ps1            anlegen
@@ -11,7 +12,7 @@ param([int]$Port = 9101, [switch]$Remove)
 $ErrorActionPreference = 'Stop'
 $printerName = 'SIPFunk Fax'
 $portName = 'SIPFunkFaxPort'
-$driver = 'Microsoft PS Class Driver'
+$driver = 'MS Publisher Imagesetter'
 
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $isAdmin) {
@@ -33,7 +34,7 @@ try {
     if (-not (Get-PrinterDriver -Name $driver -ErrorAction SilentlyContinue)) {
         try { Add-PrinterDriver -Name $driver }
         catch {
-            $inf = Get-ChildItem (Join-Path $env:windir 'System32\DriverStore\FileRepository') -Recurse -Filter 'prnms005.inf' -ErrorAction SilentlyContinue | Select-Object -First 1
+            $inf = Get-ChildItem (Join-Path $env:windir 'System32\DriverStore\FileRepository') -Recurse -Filter 'prnge001.inf' -ErrorAction SilentlyContinue | Select-Object -First 1
             if (-not $inf) { throw "Treiber '$driver' nicht gefunden" }
             Add-PrinterDriver -Name $driver -InfPath $inf.FullName
         }
@@ -48,8 +49,13 @@ try {
     }
     if (-not $existing) { Add-PrinterPort -Name $portName -PrinterHostAddress '127.0.0.1' -PortNumber $Port }
 
-    if (-not (Get-Printer -Name $printerName -ErrorAction SilentlyContinue)) {
+    # Drucker mit anderem Treiber (bis 1.0.8) ersetzen
+    $printer = Get-Printer -Name $printerName -ErrorAction SilentlyContinue
+    if ($printer -and $printer.DriverName -ne $driver) { Remove-Printer -Name $printerName; $printer = $null }
+    if (-not $printer) {
         Add-Printer -Name $printerName -DriverName $driver -PortName $portName
+        # Vorgabe des Treibers ist Letter
+        if ([Globalization.RegionInfo]::CurrentRegion.IsMetric) { Set-PrintConfiguration -PrinterName $printerName -PaperSize A4 -ErrorAction SilentlyContinue }
     }
     Write-Host "Drucker '$printerName' ist eingerichtet (127.0.0.1:$Port)."
     exit 0
