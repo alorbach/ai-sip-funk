@@ -1,0 +1,36 @@
+doc/user-guide.de.md
+  s_975d0b723d996d::t_60d6c305117fe8 946-948,1078
+CHANGELOG.de.md
+  s_975d0b723d996d::t_60d6c305117fe8 9
+public/i18n-en.js
+  s_975d0b723d996d::t_0ab261a10c6221 618
+src/fax/printPort.ts
+  s_975d0b723d996d::t_60d6c305117fe8 1,20,30
+CHANGELOG.md
+  s_975d0b723d996d::t_60d6c305117fe8 9
+scripts/fax-printer.ps1
+  s_975d0b723d996d::t_60d6c305117fe8 2-3,15,37,52-55,57-58
+test/fax.test.ts
+  s_975d0b723d996d::t_0ab261a10c6221 4,8,112-115,119,123-125,127-132
+  s_975d0b723d996d::t_60d6c305117fe8 116-118,120-122,126,133-134
+doc/user-guide.md
+  s_975d0b723d996d::t_0ab261a10c6221 948,1080
+  s_975d0b723d996d::t_60d6c305117fe8 950
+  s_975d0b723d996d::t_a8a995efae0591 949
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4c6b305820978aa3f04354692901592f9d6c7a0c",
+  "prompts": {},
+  "sessions": {
+    "s_975d0b723d996d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bb5da2fd-9cd9-41fd-b59a-d9d7d8145d01",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <alorbach@users.noreply.github.com>"
+    }
+  }
+}
