@@ -954,10 +954,14 @@ Der Drucker funktioniert nur, solange SIPFunk läuft. Ist SIPFunk aus, bleibt de
 
 ### 14.4 Ein Fax senden
 
-1. Im Programm (Word, PDF-Betrachter, Browser …) „Drucken“ wählen, Drucker **„SIPFunk Fax“**. Papierformat A4; Farbe wird zu Schwarzweiß.
+1. Im Programm (Word, PDF-Betrachter, Browser …) „Drucken“ wählen, Drucker **„SIPFunk Fax“**. Papierformat wie das Dokument (voreingestellt ist A4); Farbe wird zu Schwarzweiß. Mit „Drucken“ wird noch nichts gefaxt.
 2. Unten rechts öffnet sich das Fax-Fenster mit einem Vorschaubild der ersten Seite, dem Namen des Dokuments und der Seitenzahl. Ein Klick auf das Bild oder auf **„Vorschau“** zeigt das ganze Dokument als PDF so, wie es gefaxt wird.
 3. Im Feld **„An (Faxnummer oder Kontakt)“** den Empfänger suchen (14.5) oder die Nummer direkt eingeben. Schreibweise wie beim Wählen: `030 1234567` oder `+49 30 1234567`.
 4. **„Faxen“** oder Enter.
+
+**A5 und andere Formate drucken:** Das Dokument im Programm im gewünschten Format anlegen („Seite einrichten“ o. ä.). Zeigt der Druckdialog kein Papierformat, steht es im klassischen Windows-Dialog unter „Weitere Einstellungen“ › „Papier/Qualität“ › „Erweitert“ › „Papierformat“. Wer fast immer A5 faxt, stellt es in den Windows-Einstellungen beim Drucker „SIPFunk Fax“ unter „Druckeinstellungen“ › „Erweitert“ fest ein.
+
+**Keine Vorschau im Druckdialog?** Die zeigt nur das druckende Programm selbst; manche können es nicht („Diese App unterstützt keine Druckvorschau“). Die Vorschau im Fax-Fenster (Schritt 2) gibt es immer.
 
 ![Fax-Fenster beim Senden: Schritte, Fortschrittsbalken, Seite 2 von 3, Übertragungsrate, Gegenstelle und Laufzeit](images/fax-progress.de.png)
 
