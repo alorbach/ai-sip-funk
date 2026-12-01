@@ -96,12 +96,11 @@ Fax
 OpenAI
 ```
 
-### Neuigkeiten (Version 1.0.8)
+### Neuigkeiten (Version 1.0.9)
 
 ```text
-• Neuer Name im Store: KI SIPFunk
-• Sicherung: Einstellungen, Kontakte, Profile und Spam-Liste in einer Datei sichern und wiederherstellen, auf Wunsch mit Kennwörtern und dann verschlüsselt
-• Kontakte als vCard oder CSV exportieren
+• Faxen: DIN A5 und weitere Papierformate kommen vollständig an. Bestehende Drucker bitte einmal unter „Einstellungen › Fax“ entfernen und neu einrichten
+• Faxen: keine Aussetzer mehr nach kurzen Hängern des Rechners
 ```
 
 ---
@@ -167,12 +166,11 @@ fax
 OpenAI
 ```
 
-### What's new (version 1.0.8)
+### What's new (version 1.0.9)
 
 ```text
-• New name in the Store: KI SIPFunk
-• Backup: save settings, contacts, profiles and spam list to one file and restore them, optionally with passwords and then encrypted
-• Export contacts as vCard or CSV
+• Fax: A5 and more paper sizes arrive complete. Please remove and set up existing printers once under "Settings › Fax"
+• Fax: no more dropouts after short computer stalls
 ```
 
 ---

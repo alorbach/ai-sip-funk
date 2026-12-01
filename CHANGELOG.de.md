@@ -6,6 +6,11 @@ Wesentliche Änderungen je Version. Die Versionen folgen der `package.json`.
 
 ## Unveröffentlicht
 
+## 1.0.9 – 01.12.2026
+
+- **Fax-Drucker: A5 und weitere Formate.** Der bisherige Windows-Treiber kannte nur Letter und A4; von A5-Seiten fehlten Ränder und Text. „SIPFunk Fax“ nutzt jetzt einen Treiber, der A3, A4, A5, Letter, Legal und freie Größen ohne Zwangsrand druckt. **Bestehende Drucker einmal neu einrichten:** „Einstellungen › Fax“, „Drucker entfernen“, dann „Drucker einrichten“.
+- **Fax: keine Aussetzer beim Senden nach kurzen Rechner-Hängern.** Stockte der Rechner während einer Seite mehr als etwa 40 ms, sendete SIPFunk einen Moment Stille; ohne Fehlerkorrektur (ECM) konnten beim Empfänger Zeilen fehlen. Der Sendevorrat überbrückt jetzt 200 ms, und das Log nennt je Fax ECM, Taktpausen und Aussetzer.
+
 ## 1.0.8 – 28.11.2026
 
 - **Neuer Name im Microsoft Store:** Die Store-Fassung heißt dort und im Startmenü „KI SIPFunk“. Programm, Datenordner und GitHub-Fassung heißen weiter SIPFunk.

@@ -615,7 +615,7 @@
     'Geschwindigkeit: 14400, 9600 oder 4800.': 'Speed: 14400, 9600 or 4800.',
     'Adresse der FRITZ!Box: nur Name oder IP-Adresse.': 'Address of the FRITZ!Box: name or IP address only.',
     'Bitte das Kennwort des FRITZ!Box-Benutzers eingeben.': 'Please enter the password of the FRITZ!Box user.',
-    'Der Druckauftrag ist kein PostScript – Drucker „SIPFunk Fax“ braucht den Treiber „Microsoft PS Class Driver“': 'The print job is not PostScript – the printer "SIPFunk Fax" needs the "Microsoft PS Class Driver"',
+    'Der Druckauftrag ist kein PostScript – Drucker „SIPFunk Fax“ braucht den Treiber „MS Publisher Imagesetter“': 'The print job is not PostScript – the printer "SIPFunk Fax" needs the "MS Publisher Imagesetter" driver',
     'Name oder Nummer suchen – * und ? als Platzhalter': 'Search name or number – * and ? as wildcards',
     'Kein Kontakt – die Nummer wird so gewählt.': 'No contact – the number is dialled as entered.',
     'Keine Treffer': 'No matches',

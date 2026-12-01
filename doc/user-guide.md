@@ -945,7 +945,9 @@ Without the web UI, use the script. It ships with the installed app in the progr
 powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\Programs\SIPFunk\resources\fax\fax-printer.ps1"
 ```
 
-If you chose another folder during installation, replace `$env:LOCALAPPDATA\Programs\SIPFunk` with it. Windows asks once for administrator rights. The script creates a printer "SIPFunk Fax" that uses the "Microsoft PS Class Driver" included in Windows and prints to `127.0.0.1:9101`, that is, to SIPFunk on the same computer. Nothing leaves the computer.
+If you chose another folder during installation, replace `$env:LOCALAPPDATA\Programs\SIPFunk` with it. Windows asks once for administrator rights. The script creates a printer "SIPFunk Fax" that uses the "MS Publisher Imagesetter" driver included in Windows and prints to `127.0.0.1:9101`, that is, to SIPFunk on the same computer. Nothing leaves the computer.
+
+The driver supports A3, A4, A5, Letter, Legal and custom sizes; every page is fitted to the A4 fax page. If you set up the printer with version 1.0.8 or older, click "Drucker entfernen" and then "Drucker einrichten" (remove printer, set up printer) once: the earlier driver only knew Letter and A4 and cropped A5.
 
 - Use another port (matching `FAX_PRINT_PORT`): `… fax-printer.ps1 -Port 9102`
 - Remove the printer again: `… fax-printer.ps1 -Remove`
@@ -1075,7 +1077,7 @@ The response contains the job with its `id`; `GET /api/fax` returns the state of
 - Sending only, no receiving. Domestic (German) destinations only.
 - Faxing over a voice connection is sensitive: network dropouts or a heavily loaded computer can break off a transmission. A computer on a LAN cable is more reliable than Wi-Fi. With ECM, damaged parts are usually sent again; if it still breaks off, try 9,600 bit/s.
 - Pages are fitted to A4. Very small print and greyscale suffer as with any fax.
-- The printer "SIPFunk Fax" needs the "Microsoft PS Class Driver" (PostScript). With another driver, the log says "kein PostScript" (not PostScript).
+- The printer "SIPFunk Fax" needs the "MS Publisher Imagesetter" driver (PostScript). With another driver, the log says "kein PostScript" (not PostScript).
 - The progress within a page is estimated; only the moment a page is confirmed is known exactly.
 
 ---
@@ -1183,6 +1185,7 @@ The log (in the terminal, on the dashboard in the card "Systemprotokoll" (system
 | Transfer fails | log "REFER"; the box has to be allowed to call the number |
 | No fax window after printing to "SIPFunk Fax" | Is SIPFunk running? Fax account registered under "Einstellungen › Fax"? `FAX_PRINT_PORT` and the printer port the same (section 14.3)? Log "Fax-Drucker: …" |
 | Log "Fax-Drucker: … kein PostScript" | The printer uses another driver; remove it with `fax-printer.ps1 -Remove` and set it up again (section 14.3) |
+| Fax delivered, but strips are missing at the recipient | The call log shows no "ECM" for this fax: the other side received without error correction, so line disturbances cost lines. Try 9,600 bit/s and LAN instead of Wi-Fi. The log line "Fax: Auftrag … Leitung" states timing gaps and dropouts on your own side |
 | Fax "Fehlgeschlagen" (failed) | Reason in the fax window and in the log ("Fax: Auftrag … fehlgeschlagen"). If the other side does not answer or is not a fax, there is no fax signal; if it breaks off mid-page, try `FAX_MAX_BITRATE=9600` and LAN instead of Wi-Fi (section 14.10) |
 | Log "Fax: Anmeldung an der FRITZ!Box fehlgeschlagen" (registration failed) | `FAX_USER`/`FAX_PASSWORD`; is the IP phone for faxing set up on the box (section 14.1)? |
 | FRITZ!Box phonebook: "FRITZ!Box lehnt die Anmeldung ab" (sign-in rejected) | check `FRITZ_USER`/`FRITZ_PASSWORD` (a FRITZ!Box user, not the SIP account); too many failed attempts lock the box sign-in for a while |

@@ -6,6 +6,11 @@ Notable changes per version. Versions follow `package.json`.
 
 ## Unreleased
 
+## 1.0.9 – 1 December 2026
+
+- **Fax printer: A5 and more sizes.** The previous Windows driver only knew Letter and A4; A5 pages lost margins and text. "SIPFunk Fax" now uses a driver that prints A3, A4, A5, Letter, Legal and custom sizes without forced margins. **Set up existing printers once more:** "Settings › Fax", remove the printer, then set it up again.
+- **Fax: no dropouts while sending after short computer stalls.** If the computer stalled for more than about 40 ms during a page, SIPFunk sent a moment of silence; without error correction (ECM) lines could be missing at the recipient. The send buffer now bridges 200 ms, and the log states ECM, timing gaps and dropouts for each fax.
+
 ## 1.0.8 – 28 November 2026
 
 - **New name in the Microsoft Store:** the Store edition is called "KI SIPFunk" there and in the Start menu. The program, the data folder and the GitHub edition are still called SIPFunk.
