@@ -1,0 +1,32 @@
+src/fax/service.ts
+  s_975d0b723d996d::t_6707c55b69a1b9 15,303,360,370-371
+CHANGELOG.de.md
+  s_975d0b723d996d::t_6707c55b69a1b9 9-10
+CHANGELOG.md
+  s_975d0b723d996d::t_6707c55b69a1b9 9-10
+src/fax/txQueue.ts
+  s_975d0b723d996d::t_6707c55b69a1b9 1-25
+test/fax.test.ts
+  s_975d0b723d996d::t_6707c55b69a1b9 10,40-60
+  s_975d0b723d996d::t_71645c823f790c 61-62
+doc/user-guide.de.md
+  s_975d0b723d996d::t_bfdb977c7d2306 1184
+doc/user-guide.md
+  s_975d0b723d996d::t_32c2bcca20aadf 1186
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "19c02e1cf40e924b0d92810d2ff5f1e3492c6838",
+  "prompts": {},
+  "sessions": {
+    "s_975d0b723d996d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bb5da2fd-9cd9-41fd-b59a-d9d7d8145d01",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <alorbach@users.noreply.github.com>"
+    }
+  }
+}
