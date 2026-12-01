@@ -1183,6 +1183,7 @@ The log (in the terminal, on the dashboard in the card "Systemprotokoll" (system
 | Transfer fails | log "REFER"; the box has to be allowed to call the number |
 | No fax window after printing to "SIPFunk Fax" | Is SIPFunk running? Fax account registered under "Einstellungen › Fax"? `FAX_PRINT_PORT` and the printer port the same (section 14.3)? Log "Fax-Drucker: …" |
 | Log "Fax-Drucker: … kein PostScript" | The printer uses another driver; remove it with `fax-printer.ps1 -Remove` and set it up again (section 14.3) |
+| Fax delivered, but strips are missing at the recipient | The call log shows no "ECM" for this fax: the other side received without error correction, so line disturbances cost lines. Try 9,600 bit/s and LAN instead of Wi-Fi. The log line "Fax: Auftrag … Leitung" states timing gaps and dropouts on your own side |
 | Fax "Fehlgeschlagen" (failed) | Reason in the fax window and in the log ("Fax: Auftrag … fehlgeschlagen"). If the other side does not answer or is not a fax, there is no fax signal; if it breaks off mid-page, try `FAX_MAX_BITRATE=9600` and LAN instead of Wi-Fi (section 14.10) |
 | Log "Fax: Anmeldung an der FRITZ!Box fehlgeschlagen" (registration failed) | `FAX_USER`/`FAX_PASSWORD`; is the IP phone for faxing set up on the box (section 14.1)? |
 | FRITZ!Box phonebook: "FRITZ!Box lehnt die Anmeldung ab" (sign-in rejected) | check `FRITZ_USER`/`FRITZ_PASSWORD` (a FRITZ!Box user, not the SIP account); too many failed attempts lock the box sign-in for a while |

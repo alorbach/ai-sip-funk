@@ -6,6 +6,8 @@ Wesentliche Änderungen je Version. Die Versionen folgen der `package.json`.
 
 ## Unveröffentlicht
 
+- **Fax: keine Aussetzer beim Senden nach kurzen Rechner-Hängern.** Stockte der Rechner während einer Seite mehr als etwa 40 ms, sendete SIPFunk einen Moment Stille; ohne Fehlerkorrektur (ECM) konnten beim Empfänger Zeilen fehlen. Der Sendevorrat überbrückt jetzt 200 ms, und das Log nennt je Fax ECM, Taktpausen und Aussetzer.
+
 ## 1.0.8 – 28.11.2026
 
 - **Neuer Name im Microsoft Store:** Die Store-Fassung heißt dort und im Startmenü „KI SIPFunk“. Programm, Datenordner und GitHub-Fassung heißen weiter SIPFunk.

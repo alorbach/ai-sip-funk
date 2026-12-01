@@ -12,6 +12,7 @@ import { buildOffer, parseAnswer } from '../sip/sdp.js';
 import { RtpSession } from '../rtp/session.js';
 import { decodeG711, encodeG711 } from '../rtp/g711.js';
 import { FAX_FRAME, FAX_FRAME_BYTES, FaxModem, faxPrerequisites, pdfThumbnail, tiffPageCount, toFaxTiff, type FaxResult } from './modem.js';
+import { FaxTxQueue } from './txQueue.js';
 
 export interface FaxServiceOptions {
   sipServer: string;
@@ -299,6 +300,7 @@ export class FaxService extends EventEmitter {
       const call = this.sip.call(job.number, offer);
       let rtp: RtpSession | undefined;
       let modem: FaxModem | undefined;
+      const txQueue = new FaxTxQueue();
       const limit = setTimeout(() => {
         log.warn(`Fax: Zeitlimit für Auftrag ${job.id}, lege auf`);
         call.hangup();
@@ -337,7 +339,6 @@ export class FaxService extends EventEmitter {
         let rxBuf = new Int16Array(0);
         let primed = false;
         let rxPackets = 0;
-        const txQueue: Buffer[] = [];
         rtp!.on('frame', (payload: Buffer) => {
           const pcm = decodeG711(payload, law);
           const merged = new Int16Array(rxBuf.length + pcm.length);
@@ -348,8 +349,6 @@ export class FaxService extends EventEmitter {
           if (rxBuf.length >= 2 * FAX_FRAME) primed = true;
         });
         modem.onTx = (f) => txQueue.push(f);
-        // Senden erst mit zwei Frames Vorrat: kommt eine Antwort von faxmodem einmal zu spät, reißt der Träger nicht ab
-        let txPrimed = false;
         const zero = new Int16Array(FAX_FRAME);
         rtp!.setSource(() => {
           let frame = zero;
@@ -358,8 +357,7 @@ export class FaxService extends EventEmitter {
             rxBuf = rxBuf.subarray(FAX_FRAME);
           }
           modem!.write(Buffer.from(frame.buffer, frame.byteOffset, FAX_FRAME_BYTES));
-          if (!txPrimed && txQueue.length >= 2) txPrimed = true;
-          const out = txPrimed ? txQueue.shift() : undefined;
+          const out = txQueue.next();
           return encodeG711(out ? new Int16Array(out.buffer, out.byteOffset, FAX_FRAME) : zero, law);
         });
         // Faxprotokoll fertig: kurze Schlusspause, dann auflegen (meist hat die Gegenstelle schon aufgelegt)
@@ -369,6 +367,8 @@ export class FaxService extends EventEmitter {
       call.once('ended', (reason: string) => {
         clearTimeout(limit);
         rtp?.stop();
+        // Für die Fehlersuche bei lückenhaften Faxen: ECM, Hänger im Sendetakt, durch Stille ersetzte Frames
+        if (modem) log.info(`Fax: Auftrag ${job.id} Leitung: ${job.bitRate ?? '?'} bit/s, ECM ${job.ecm === undefined ? '?' : job.ecm ? 'an' : 'aus'}, längste Taktpause ${Math.round(rtp?.maxTickGapMs ?? 0)} ms, ${txQueue.underruns} Aussetzer`);
         if (!modem) return resolve({ code: -1, pages: 0, text: reason });
         modem.end();
         void modem.result.then(resolve);

@@ -6,6 +6,8 @@ Notable changes per version. Versions follow `package.json`.
 
 ## Unreleased
 
+- **Fax: no dropouts while sending after short computer stalls.** If the computer stalled for more than about 40 ms during a page, SIPFunk sent a moment of silence; without error correction (ECM) lines could be missing at the recipient. The send buffer now bridges 200 ms, and the log states ECM, timing gaps and dropouts for each fax.
+
 ## 1.0.8 – 28 November 2026
 
 - **New name in the Microsoft Store:** the Store edition is called "KI SIPFunk" there and in the Start menu. The program, the data folder and the GitHub edition are still called SIPFunk.

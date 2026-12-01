@@ -7,6 +7,7 @@ import path from 'node:path';
 import { decodeG711, encodeG711 } from '../src/rtp/g711.js';
 import { FAX_FRAME, FAX_FRAME_BYTES, FaxModem, faxPrerequisites, toFaxTiff } from '../src/fax/modem.js';
 import { FaxService } from '../src/fax/service.js';
+import { FaxTxQueue } from '../src/fax/txQueue.js';
 import { cleanPostScript, FaxPrintPort, postScriptInfo, type PrintedDocument } from '../src/fax/printPort.js';
 import { connect } from 'node:net';
 
@@ -34,6 +35,29 @@ test('Fax: eine Seite über A-law von Sender zu Empfänger', { skip }, async () 
   assert.equal(ra.code, 0, ra.text);
   assert.equal(rb.code, 0, rb.text);
   assert.equal(rb.pages, 1);
+});
+
+test('Fax: nach einem Hänger nachgeholte Frames gehen lückenlos hinaus', () => {
+  // Wie im Betrieb: je Takt ein Frame an faxmodem, dessen Antwort erst nach dem Takt eintrifft
+  const q = new FaxTxQueue();
+  let made = 0;
+  const sent: number[] = [];
+  const tick = (frames: number): void => {
+    for (let i = 0; i < frames; i++) {
+      const f = q.next();
+      if (f) sent.push(f.readUInt32LE());
+      else if (sent.length) sent.push(-1);
+    }
+    for (let i = 0; i < frames; i++) {
+      const b = Buffer.alloc(4);
+      b.writeUInt32LE(made++);
+      q.push(b);
+    }
+  };
+  for (let i = 0; i < 50; i++) tick(1);
+  for (let i = 0; i < 3; i++) { tick(10); tick(1); } // 10 = so viele Frames holt RtpSession höchstens nach
+  assert.deepEqual(sent, sent.map((_, i) => i), 'keine Stille, kein Frame verloren');
+  assert.equal(q.underruns, 0);
 });
 
 test('Fax: gesperrte Ziele, Nebenstellen und Nicht-PDFs werden abgelehnt', () => {

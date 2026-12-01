@@ -1181,6 +1181,7 @@ Das Log (im Terminal, auf dem Dashboard in der Karte „Systemprotokoll“ (Stuf
 | Durchstellen klappt nicht | Log „REFER“; die Box muss die Nummer anrufen dürfen |
 | Nach dem Drucken auf „SIPFunk Fax“ kommt kein Fax-Fenster | Läuft SIPFunk? Fax-Zugang unter „Einstellungen › Fax“ angemeldet? `FAX_PRINT_PORT` und der Port des Druckers gleich (Abschnitt 14.3)? Log „Fax-Drucker: …“ |
 | Log „Fax-Drucker: … kein PostScript“ | Der Drucker nutzt einen anderen Treiber; mit `fax-printer.ps1 -Remove` entfernen und neu einrichten (Abschnitt 14.3) |
+| Fax zugestellt, aber beim Empfänger fehlen Streifen | Im Anrufe-Log steht bei diesem Fax kein „ECM“: Die Gegenseite hat ohne Fehlerkorrektur empfangen, Leitungsstörungen kosten dann Zeilen. 9.600 bit/s und LAN statt WLAN versuchen. Die Log-Zeile „Fax: Auftrag … Leitung“ nennt Taktpausen und Aussetzer auf der eigenen Seite |
 | Fax „Fehlgeschlagen“ | Grund im Fax-Fenster und im Log („Fax: Auftrag … fehlgeschlagen“). Nimmt die Gegenseite nicht ab oder ist kein Fax, kommt kein Faxsignal; bricht es mitten in der Seite ab, `FAX_MAX_BITRATE=9600` und LAN statt WLAN versuchen (Abschnitt 14.10) |
 | Log „Fax: Anmeldung an der FRITZ!Box fehlgeschlagen“ | `FAX_USER`/`FAX_PASSWORD`; ist das IP-Telefon für das Fax in der Box angelegt (Abschnitt 14.1)? |
 | FRITZ!Box-Telefonbuch: „FRITZ!Box lehnt die Anmeldung ab“ | `FRITZ_USER`/`FRITZ_PASSWORD` prüfen (FRITZ!Box-Benutzer, nicht der SIP-Zugang); zu viele Fehlversuche sperren die Anmeldung der Box eine Weile |
