@@ -1,0 +1,21 @@
+doc/user-guide.de.md
+  s_975d0b723d996d::t_0a9813ac472882 957,962-965
+doc/user-guide.md
+  s_975d0b723d996d::t_a8c693d271e466 959,964-967
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "596902aefa0fbc6a7a86a9de73ed96652d15b893",
+  "prompts": {},
+  "sessions": {
+    "s_975d0b723d996d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "bb5da2fd-9cd9-41fd-b59a-d9d7d8145d01",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <alorbach@users.noreply.github.com>"
+    }
+  }
+}
